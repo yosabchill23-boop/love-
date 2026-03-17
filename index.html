@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* Center content */
+.center {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* Fade animation */
+.fade {
+  animation: fadeOut 2s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity:0; }
+}
+
+button {
+  padding:10px 20px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* Angry background */
+.angry {
+  background:red !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- YouTube Music (autoplay muted workaround) -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/slt_Bav8nsQ?autoplay=1&mute=0&controls=0&loop=1&playlist=slt_Bav8nsQ">
+</iframe>
+
+<div id="main" class="center"></div>
+
+<script>
+let main = document.getElementById("main");
+
+/* STEP 1 */
+function start(){
+  main.innerHTML = "<h1>hey pretty boy!</h1>";
+  setTimeout(()=>{
+    main.classList.add("fade");
+  },1500);
+
+  setTimeout(()=>{
+    main.classList.remove("fade");
+    askQuestion();
+  },3000);
+}
+
+/* STEP 2 */
+let tries1 = 0;
+
+function askQuestion(){
+  main.innerHTML = `
+    <h2>waalka epdi poudhu?</h2>
+    <input id="ans">
+    <br>
+    <button onclick="checkAnswer()">Submit</button>
+  `;
+}
+
+function checkAnswer(){
+  let val = document.getElementById("ans").value.toLowerCase();
+
+  if(val.includes("sabeeha") || val.includes("sabee")){
+    passwordStep();
+  } else {
+    tries1++;
+    if(tries1>=3){
+      document.body.classList.add("angry");
+      main.innerHTML = "<h1>😡 eruma maadu, you are not supposed to tell this!</h1>";
+    } else {
+      alert("Wrong answer");
+    }
+  }
+}
+
+/* STEP 3 */
+let tries2 = 0;
+
+function passwordStep(){
+  main.innerHTML = `
+    <h2>to proceed further, unlock</h2>
+    <p>Hint: the day you realized your feelings for me</p>
+    <input id="pass">
+    <br>
+    <button onclick="checkPassword()">Unlock</button>
+  `;
+}
+
+function checkPassword(){
+  let val = document.getElementById("pass").value;
+
+  if(val === "03.02.2026"){
+    main.innerHTML = "<h2>aww, sweet of you to remember my pretty boy! 😌</h2>";
+    setTimeout(letterStep,2000);
+  } else {
+    tries2++;
+    if(tries2>=3){
+      main.innerHTML = "<h1>as expected you dumbass, can't you remember it?<br>go remember it bitch!</h1>";
+    } else {
+      alert("Wrong password");
+    }
+  }
+}
+
+/* STEP 6 */
+function letterStep(){
+  main.innerHTML = `<button onclick="openLetter()">click me</button>`;
+}
+
+function openLetter(){
+  main.innerHTML = "<h2>18.10.2025 - 18.03.2026</h2>";
+
+  setTimeout(()=>{
+    main.innerHTML = "<h2>today marks 5 months since i started hitting on my close friend 😂❤️</h2>";
+  },3000);
+}
+
+start();
+</script>
+
+</body>
+</html>
